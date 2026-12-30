@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalam — a small language with a time machine</title>
+  <meta name="description" content="Kalam is a small programming language built from scratch in JavaScript: lexer, parser and interpreter. Every step is recorded, so you can drag the timeline back and watch your program run.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232c4f8f'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='22' text-anchor='middle' fill='%23f4f0e6'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="mast-text">
+        <p class="eyebrow">A small language in JavaScript</p>
+        <h1>Kalam</h1>
+        <p class="lede">A programming language built from nothing: a lexer, a parser and an interpreter. Every step your program takes is recorded, so you can drag the timeline back and watch exactly how it ran.</p>
+      </div>
+      <nav class="mast-links" aria-label="Links">
+        <a href="https://github.com/Manish-g-code/kalam-lang">Source on GitHub</a>
+        <a href="#how">How it works</a>
+        <a href="#language">The language</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Run controls">
+        <label class="pick">
+          <span class="pick-label">Example</span>
+          <select id="examples"></select>
+        </label>
+        <div class="buttons">
+          <button id="runBtn" class="btn primary" title="Run the whole program (Ctrl + Enter)">Run</button>
+          <button id="stepBtn" class="btn" title="Run the next line">Step →</button>
+          <button id="backBtn" class="btn" title="Go one step back">← Back</button>
+          <button id="playBtn" class="btn" title="Step forward by itself">Play</button>
+          <button id="startBtn" class="btn" title="Jump back to the first step">Start</button>
+        </div>
+        <div class="step-count" id="stepLabel">not run yet</div>
+      </section>
+
+      <div class="work">
+        <section class="card editor-card">
+          <header class="card-head">
+            <span class="card-title">program.kalam</span>
+            <span class="card-hint">Ctrl + Enter runs</span>
+          </header>
+          <div class="editor">
+            <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+            <div class="code-area">
+              <div class="line-band" id="lineBand" aria-hidden="true"></div>
+              <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+              <textarea id="code" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Kalam source code"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <div class="side">
+          <section class="card state-card">
+            <header class="card-head">
+              <span class="card-title">Variables at this step</span>
+              <span class="card-hint">yellow = changed</span>
+            </header>
+            <div class="frames" id="frames"></div>
+          </section>
+          <section class="card out-card">
+            <header class="card-head">
+              <span class="card-title">Output</span>
+            </header>
+            <pre class="output" id="output"></pre>
+          </section>
+        </div>
+      </div>
+
+      <section class="card timeline-card" aria-label="Timeline">
+        <input type="range" id="slider" min="0" max="0" value="0" step="1" aria-label="Timeline of steps" disabled>
+        <span class="timeline-note" id="timelineNote">Press Run to record the whole program, or Step to run one line.</span>
+      </section>
+
+      <section class="notes">
+        <div class="note-col" id="how">
+          <h2>How it works</h2>
+          <ol class="pipeline">
+            <li><b>Lexer.</b> Turns the text into tokens: numbers, names, strings, operators. Every token keeps its line and column.</li>
+            <li><b>Parser.</b> A recursive descent parser turns tokens into a syntax tree. Operator precedence is just the order of the parse functions.</li>
+            <li><b>Interpreter.</b> Walks the tree with small scope objects. Functions are values that remember where they were born, so closures keep working.</li>
+            <li><b>Recorder.</b> Before each statement runs, it copies every scope into a list. Stepping is moving an index over that list. Going back is a lookup, not a re-run.</li>
+          </ol>
+        </div>
+        <div class="note-col" id="language">
+          <h2>The language</h2>
+          <ul class="syntax">
+            <li><code>let x = 10;</code><span>a variable</span></li>
+            <li><code>fn add(a, b) { return a + b; }</code><span>a function</span></li>
+            <li><code>if (x &gt; 5) { ... } else { ... }</code><span>branches</span></li>
+            <li><code>while (x &gt; 0) { ... }</code><span>loop</span></li>
+            <li><code>for (let i = 0; i &lt; 5; i = i + 1) { ... }</code><span>counted loop</span></li>
+            <li><code>[1, 2, 3]</code> and <code>{"a": 1}</code><span>array and map</span></li>
+            <li><code>let twice = fn(n) { return n * 2; };</code><span>anonymous function</span></li>
+            <li><code>print len push pop keys has str num type</code><span>built-ins</span></li>
+          </ul>
+        </div>
+        <div class="note-col">
+          <h2>Limits, honestly</h2>
+          <p>One file at a time. Numbers are doubles. <code>let</code> lives for the whole function, not just the block.</p>
+          <p>A run stops at 50,000 steps and 200 nested calls, so an endless loop ends with a clear message instead of freezing the tab.</p>
+          <p>No libraries, no framework. The whole thing is plain JavaScript modules.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Built by Manish Gautam</span>
+      <a href="https://github.com/Manish-g-code/kalam-lang">github.com/Manish-g-code/kalam-lang</a>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
