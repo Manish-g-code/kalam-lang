@@ -1,0 +1,10 @@
+{
+  "name": "kalam-lang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small programming language with a time-travel debugger, built from scratch in JavaScript.",
+  "scripts": {
+    "test": "node tests/run.mjs"
+  }
+}
