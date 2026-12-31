@@ -4,6 +4,8 @@ A small programming language built from scratch in plain JavaScript: a lexer, a 
 
 **Live demo:** https://manish-g-code.github.io/kalam-lang/
 
+![Kalam running the closures example: code on the left, the next() frame with its captured scope on the right](screenshots/kalam.png)
+
 Kalam records a snapshot of every scope before each statement runs. So you can run a program, drag the timeline backwards, and watch the call stack and variables at any earlier moment. Going back is a lookup in a list, not a re-run.
 
 ## What you can do with it
