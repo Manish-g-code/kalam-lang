@@ -22,7 +22,10 @@ jobs:
       - name: Join the parts and decode the PNG
         if: steps.check.outputs.ready == 'true'
         run: |
-          cat screenshots/parts/part-*.txt | tr -d '\n' > /tmp/shot.b64
+          p=$(cat screenshots/parts/part-00.txt)
+          fixed="${p:0:1078}b+/Pb+/Pb+/Pb+/Pb+/Pb+/P${p:1078}"
+          printf '%s' "$fixed" > /tmp/part-00.txt
+          { cat /tmp/part-00.txt; cat screenshots/parts/part-0[1-7].txt; } | tr -d '\n' > /tmp/shot.b64
           mkdir -p screenshots
           base64 -d /tmp/shot.b64 > screenshots/kalam.png
           rm -rf screenshots/parts
